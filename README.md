@@ -46,6 +46,33 @@ jobs:
     uses: turboBasic/github-actions/.github/workflows/project-ci.yml@v0.3
 ```
 
+```mermaid
+flowchart LR
+  subgraph consumer["Consumer Repository"]
+    caller[Caller workflow<br/>permissions: contents: read]
+    subgraph tasks_context[Mise tasks<br/>- lint, build, typecheck, test = true<br/>- coverage = false]
+      tasks[mise.toml<br/><br/>Tasks implementations]
+    end
+    checkcontext["&lt;caller-job-id&gt; / project-ci"]
+    ruleset[Ruleset]
+  end
+  subgraph shared["turboBasic/github-actions"]
+    projectci[project-ci reusable workflow]
+  end
+  caller -->|workflow_call| projectci
+  caller -->|job id| checkcontext
+  projectci -->|called job name| checkcontext
+  projectci -->|mise run lint| tasks
+  projectci -->|mise run build| tasks
+  projectci -->|mise run typecheck| tasks
+  projectci -->|mise run test| tasks
+  projectci -.->|mise run coverage| tasks
+  checkcontext -->|required| ruleset
+```
+
+Consumers prepare dependencies in their own tasks and pin tools in the root `[tools]` table. In a
+monorepo, set `working-directory` per component.
+
 Required context: `api / project-ci` — your own job id, then the called job's name.
 
 **Name the job after the component, not after the workflow it sits in.** The called half is the same word
