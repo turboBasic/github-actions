@@ -57,7 +57,9 @@ testpaths
 
 # --- Repository jargon ---
 callee
+checkcontext
 docstrings
 metacharacter
+projectci
 relitigate
 typecheck
