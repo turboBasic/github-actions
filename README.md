@@ -53,7 +53,7 @@ flowchart LR
     subgraph tasks_context[Mise tasks<br/>- lint, build, typecheck, test = true<br/>- coverage = false]
       tasks[mise.toml<br/><br/>Tasks implementations]
     end
-    checkcontext["&lt;caller-job-id&gt; / project-ci"]
+    checkcontext["caller job ID / project-ci"]
     ruleset[Ruleset]
   end
   subgraph shared["turboBasic/github-actions"]
