@@ -97,10 +97,10 @@ signer = "sigstore-oidc:https://github.com/jdx/jactionlint/.github/workflows/rel
 repository_ids = { repository = "1404951382" }
 
 [[tools."npm:cspell"]]
-version = "10.5.2"
-aube = { path = ".mise/locks/npm-cspell/10.5.2", digest = "sha256:9ce539c630ffd0a9ad7b745cc864d23264502522c3def8d3d60977811435411a" }
+version = "10.7.0"
+aube = { path = ".mise/locks/npm-cspell/10.7.0", digest = "sha256:372bc003ddffc6824f4cf227d3b738006a4328ed3fd55baaf9f6b1c8f208c2cd" }
 backend = "npm:cspell"
-specifiers = ["10.5.2"]
+specifiers = ["10.7.0"]
 
 [[tools."npm:markdownlint-cli2"]]
 version = "0.24.2"
