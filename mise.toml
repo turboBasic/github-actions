@@ -12,7 +12,7 @@ python = "3.15.2"
 # jactionlint shells out to shellcheck for every `run:` block when it is on PATH, and skips that
 # analysis when it is not. Without this pin, `mise run lint` and the `jactionlint-system` hook both read
 # less than they appear to.
-shellcheck = "0.11.0"
+shellcheck = "0.12.0"
 taplo = "0.10.0"
 uv = "0.13.12"
 zizmor = "1.33.1"
